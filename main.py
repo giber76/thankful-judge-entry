@@ -24,6 +24,13 @@ TEXT = (
 )
 
 def main():
+    # Gate guard: the sealed scorer only accepts 1-1000 chars, not
+    # whitespace-only. Fail loudly here instead of writing an entry
+    # the judge would list with Valid 0.
+    if not 1 <= len(TEXT) <= 1000:
+        raise SystemExit(f"entry text is {len(TEXT)} chars, outside 1-1000")
+    if not TEXT.strip():
+        raise SystemExit("entry text must not be whitespace-only")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
